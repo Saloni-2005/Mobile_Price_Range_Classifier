@@ -108,6 +108,7 @@ def explain_prediction(
     if target_class is None:
         target_class = int(clf.predict(X_trans)[0])
     else:
+        # pyrefly: ignore[unnecessary-type-conversion]
         target_class = int(target_class)
 
     target_prob = float(probs[target_class])

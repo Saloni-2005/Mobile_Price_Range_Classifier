@@ -101,6 +101,7 @@ def estimate_margin(specs: dict[str, Any], predicted_tier: int) -> dict[str, flo
     """
     Compute illustrative price midpoint, BOM cost, and gross margin for a spec & tier.
     """
+    # pyrefly: ignore[unnecessary-type-conversion]
     midpoint = TIER_PRICE_MIDPOINTS_USD.get(int(predicted_tier), 225.0)
     bom = estimate_bom_cost(specs)
     gross_margin_usd = round(midpoint - bom, 2)
